@@ -1,7 +1,12 @@
-{% extends 'base.html' %} {% block content %}
-<h2>Sign Up</h2>
-<form method="post">
-  {% csrf_token %} {{ form.as_p }}
-  <button type="submit">Sign Up</button>
-</form>
+{% extends 'base.html' %}
+{% block title %}Sign Up | Django Blog{% endblock title %}
+{% block content %}
+<div class="card mx-auto max-w-md">
+  <h1 class="mb-6 text-2xl font-bold text-slate-900">Sign Up</h1>
+  <form method="post">
+    {% include '_form_fields.html' %}
+    <button type="submit" class="btn">Sign Up</button>
+    <p class="mt-5 text-sm text-slate-500">Already have an account? <a href="{% url 'login' %}" class="link">Log in</a></p>
+  </form>
+</div>
 {% endblock content %}

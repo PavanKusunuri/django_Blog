@@ -15,7 +15,7 @@ pipenv run python manage.py migrate
 pipenv run python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/, sign up, log in, and click **+New Blog Post**.
+Open http://127.0.0.1:8000/, sign up, log in, and click **New Post**.
 Run the tests with `pipenv run python manage.py test`.
 
 ## Pages
@@ -64,3 +64,15 @@ Both sides share one model, `Post` in `blog/models.py`.
 
 In both, the author is set from the logged-in user (`form_valid` in the page
 view, `perform_create` in the API view), so nobody can post as someone else.
+
+## Styling
+
+The templates use [Tailwind CSS](https://tailwindcss.com/docs): you style an
+element by adding small classes to it, such as `text-xl font-bold`.
+`templates/base.html` loads Tailwind and defines the few styles shared between
+pages (`btn`, `card`, `link`, `field`). `templates/_form_fields.html` draws the
+fields of every form.
+
+Tailwind is loaded from a CDN, so there is nothing to install or build. This
+is meant for development. For a live site, generate a CSS file with the
+[Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli).

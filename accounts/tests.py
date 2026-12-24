@@ -22,4 +22,5 @@ class AccountTests(TestCase):
         self.assertContains(response, 'Hi newuser!')
 
         response = self.client.post(reverse('logout'), follow=True)
-        self.assertContains(response, 'You are not logged in.')
+        self.assertContains(response, 'Log In')
+        self.assertNotContains(response, 'Hi newuser!')
