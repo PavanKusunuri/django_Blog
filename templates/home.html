@@ -1,6 +1,14 @@
-{% extends 'base.html' %} {% block content %} {% for post in object_list %}
+{% extends 'base.html' %} {% block content %}
+{% if blog_owner %}
+<h1>{{ blog_owner.username }}'s blog</h1>
+{% endif %}
+{% for post in object_list %}
 <div class="post-entry">
-  <h2><a href="{% url 'post_detail' post.pk %}">{{post.title}}</a></h2>
-  <p>{{post.body}}</p>
+  <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+  <p>by <a href="{% url 'user_posts' post.author.username %}">{{ post.author.username }}</a></p>
+  {{ post.body|linebreaks }}
 </div>
-{% endfor %} {% endblock content %}
+{% empty %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock content %}
